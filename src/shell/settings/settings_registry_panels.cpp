@@ -185,6 +185,13 @@ namespace settings::registry {
       ));
     }
     entries.push_back(makeEntry(
+        SettingsSection::ControlCenter, "effects",
+        tr("settings.schema.panels.control-center-tab-opacity.label"),
+        tr("settings.schema.panels.control-center-tab-opacity.description"), {"control_center", "tab_opacity"},
+        SliderSetting{cfg.controlCenter.tabOpacity, 0.0F, 1.0F, 0.01F, false},
+        "alpha transparency translucent opacity card glass"
+    ));
+    entries.push_back(makeEntry(
         SettingsSection::ControlCenter, "navigation", tr("settings.schema.panels.control-center-sidebar.label"),
         tr("settings.schema.panels.control-center-sidebar.description"), {"control_center", "sidebar"},
         asSegmented(enumSelect(kControlCenterSidebarModes, cfg.controlCenter.sidebarMode)),

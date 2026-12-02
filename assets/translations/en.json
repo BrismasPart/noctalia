@@ -2829,6 +2829,10 @@
           "description": "Choose which tabs appear in Control Center; unchecked tabs are hidden",
           "label": "Control Center Tabs"
         },
+        "control-center-tab-opacity": {
+          "description": "Opacity of the Control Center tab cards, on top of the panel transparency mode.",
+          "label": "Control Center Tabs Opacity"
+        },
         "control-center-width": {
           "description": "Width of the Control Center panel in pixels (compact and no-sidebar modes scale down from this)",
           "label": "Control Center Width"

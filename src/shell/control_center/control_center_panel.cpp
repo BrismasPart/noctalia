@@ -43,6 +43,10 @@ namespace {
     return std::max(1.0F, std::floor(viewportHeight - kTabViewportClipInset));
   }
 
+  float tabOpacity(const ConfigService* cfg) noexcept {
+    return cfg != nullptr ? std::clamp(cfg->config().controlCenter.tabOpacity, 0.0F, 1.0F) : 1.0F;
+  }
+
 } // namespace
 
 ControlCenterPanel::ControlCenterPanel(const ControlCenterServices& services) {
@@ -109,7 +113,7 @@ void ControlCenterPanel::create() {
 
   for (auto& tab : m_tabs) {
     tab->setContentScale(scale);
-    tab->setPanelCardOpacity(panelCardOpacity());
+    tab->setPanelCardOpacity(panelCardOpacity() * tabOpacity(m_config));
   }
 
   auto rootLayout = ui::row({
@@ -178,6 +182,7 @@ void ControlCenterPanel::create() {
       sidebarNav->setAlign(FlexAlign::Start);
     }
     sidebarNav->setGap(Style::spaceXs * scale);
+    sidebarNav->setJustify(FlexJustify::SpaceBetween);
     m_sidebarNav = sidebarNav.get();
 
     for (const auto& tab : kTabs) {
@@ -326,7 +331,7 @@ void ControlCenterPanel::create() {
 void ControlCenterPanel::onPanelCardOpacityChanged(float opacity) {
   for (auto& tab : m_tabs) {
     if (tab != nullptr) {
-      tab->setPanelCardOpacity(opacity);
+      tab->setPanelCardOpacity(opacity * tabOpacity(m_config));
     }
   }
   if (m_sidebar != nullptr) {
@@ -341,6 +346,10 @@ void ControlCenterPanel::doLayout(Renderer& renderer, float width, float height)
 
   if (!m_compact && m_showSidebar) {
     layoutFullSidebarWidth(renderer);
+  }
+  if (m_showSidebar && m_sidebarNav != nullptr && m_sidebar != nullptr) {
+    const float viewportHeight = std::max(0.0F, height - m_sidebar->paddingTop() - m_sidebar->paddingBottom());
+    m_sidebarNav->setMinHeight(viewportHeight);
   }
 
   m_rootLayout->setSize(width, height);
